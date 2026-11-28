@@ -193,8 +193,20 @@ function isDateInPeriod(date, period) {
  * '1999-01-05T02:20:00.000Z' => '1/5/1999, 2:20:00 AM'
  * '2010-12-15T22:59:00.000Z' => '12/15/2010, 10:59:00 PM'
  */
-function formatDate(/* date */) {
-  throw new Error('Not implemented');
+function formatDate(strDate) {
+  const dateInstance = new Date(strDate);
+
+  const month = dateInstance.getUTCMonth() + 1;
+  const date = dateInstance.getUTCDate();
+  const year = dateInstance.getUTCFullYear();
+
+  const hour = dateInstance.getUTCHours();
+  const hour12 = hour > 12 ? hour - 12 : hour;
+  const minutes = String(dateInstance.getUTCMinutes()).padStart(2, '0');
+  const seconds = String(dateInstance.getUTCSeconds()).padStart(2, '0');
+  const hourType = hour >= 12 ? 'PM' : 'AM';
+
+  return `${month}/${date}/${year}, ${hour12}:${minutes}:${seconds} ${hourType}`;
 }
 
 /**
