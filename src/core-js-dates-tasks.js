@@ -104,8 +104,21 @@ function getNextFriday(date) {
  * 1, 2024 => 31
  * 2, 2024 => 29
  */
-function getCountDaysInMonth(/* month, year */) {
-  throw new Error('Not implemented');
+function getCountDaysInMonth(month, year) {
+  const next = new Date(`${year}-${String(month).padStart(2, '0')}-01`);
+
+  let count = 0;
+
+  for (;;) {
+    next.setDate(next.getDate() + 1);
+    count += 1;
+
+    if (next.getMonth() + 1 !== month) {
+      break;
+    }
+  }
+
+  return count;
 }
 
 /**
