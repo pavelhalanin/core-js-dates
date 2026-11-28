@@ -132,8 +132,27 @@ function getCountDaysInMonth(month, year) {
  * '2024-02-01T00:00:00.000Z', '2024-02-02T00:00:00.000Z'  => 2
  * '2024-02-01T00:00:00.000Z', '2024-02-12T00:00:00.000Z'  => 12
  */
-function getCountDaysOnPeriod(/* dateStart, dateEnd */) {
-  throw new Error('Not implemented');
+function getCountDaysOnPeriod(dateStart, dateEnd) {
+  const startPeriod = new Date(dateStart);
+  const endPeriod = new Date(dateEnd);
+  const next = new Date(dateStart);
+
+  let count = 0;
+
+  for (;;) {
+    next.setDate(next.getDate() + 1);
+    count += 1;
+
+    const isInPeriod =
+      startPeriod.getTime() <= next.getTime() &&
+      next.getTime() <= endPeriod.getTime();
+
+    if (!isInPeriod) {
+      break;
+    }
+  }
+
+  return count;
 }
 
 /**
