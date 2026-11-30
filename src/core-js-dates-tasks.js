@@ -327,8 +327,48 @@ function getQuarter(date) {
  * { start: '01-01-2024', end: '15-01-2024' }, 1, 3 => ['01-01-2024', '05-01-2024', '09-01-2024', '13-01-2024']
  * { start: '01-01-2024', end: '10-01-2024' }, 1, 1 => ['01-01-2024', '03-01-2024', '05-01-2024', '07-01-2024', '09-01-2024']
  */
-function getWorkSchedule(/* period, countWorkDays, countOffDays */) {
-  throw new Error('Not implemented');
+function getWorkSchedule(period, countWorkDays, countOffDays) {
+  const startYear = period.start.slice(6, 10);
+  const startMonth = period.start.slice(3, 5);
+  const startDate = period.start.slice(0, 2);
+  const startPeriod = new Date(startYear, startMonth - 1, startDate);
+
+  const endYear = period.end.slice(6, 10);
+  const endMonth = period.end.slice(3, 5);
+  const endDate = period.end.slice(0, 2);
+  const endPeriod = new Date(endYear, endMonth - 1, endDate);
+  const endPeriodTime = endPeriod.getTime();
+
+  const next = startPeriod;
+
+  const arr = [];
+
+  for (;;) {
+    for (let i = 0; i < countWorkDays; i += 1) {
+      if (next.getTime() > endPeriodTime) {
+        break;
+      }
+
+      const date = String(next.getDate()).padStart(2, '0');
+      const month = String(next.getMonth() + 1).padStart(2, '0');
+      const year = next.getFullYear();
+      arr.push(`${date}-${month}-${year}`);
+      next.setDate(next.getDate() + 1);
+    }
+
+    for (let i = 0; i < countOffDays; i += 1) {
+      if (next.getTime() > endPeriodTime) {
+        break;
+      }
+      next.setDate(next.getDate() + 1);
+    }
+
+    if (next.getTime() > endPeriodTime) {
+      break;
+    }
+  }
+
+  return arr;
 }
 
 /**
