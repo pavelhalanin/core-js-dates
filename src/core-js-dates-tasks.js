@@ -248,8 +248,33 @@ function getCountWeekendsInMonth(month, year) {
  * Date(2024, 0, 31) => 5
  * Date(2024, 1, 23) => 8
  */
-function getWeekNumberByDate(/* date */) {
-  throw new Error('Not implemented');
+function getWeekNumberByDate(date) {
+  const dayCounterDict = {
+    0: 0,
+    1: 0,
+    2: 0,
+    3: 0,
+    4: 0,
+    5: 0,
+    6: 0,
+  };
+
+  const endYear = date.getUTCFullYear();
+  const endTime = date.getTime();
+
+  const next = new Date(endYear, 0, 1);
+  for (;;) {
+    const dayIndex = next.getDay();
+    dayCounterDict[dayIndex] += 1;
+
+    next.setDate(next.getDate() + 1);
+
+    if (next.getTime() > endTime) {
+      break;
+    }
+  }
+
+  return Math.max(...Object.keys(dayCounterDict).map((e) => dayCounterDict[e]));
 }
 
 /**
